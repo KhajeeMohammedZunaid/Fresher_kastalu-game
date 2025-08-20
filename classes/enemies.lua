@@ -133,12 +133,11 @@ local enemies = {
     },
     ["gaslightGhoul"] = {
         name = "Gaslight Ghoul",
-        hp = 170,
-        maxHp = 170,
+        hp = 80,
+        maxHp = 80,
         skills = {
-            skills.enemySkills["Coffee Sabotage"],
-            skills.enemySkills["Toxic Feedback"],
-            skills.enemySkills["Team Reorg"]
+            skills.enemySkills["Paperwork Pile"],
+            skills.enemySkills["Office Gossip"]
         }
     },
     ["burnoutBot"] = {

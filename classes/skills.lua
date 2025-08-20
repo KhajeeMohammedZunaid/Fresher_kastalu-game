@@ -26,7 +26,7 @@ skills.playerSkills = {
         type = "heal",
         cooldown = 1,
         action = function(attacker, target)
-            local heal = math.random(4, 7)
+            local heal = math.random(8, 12)
             attacker.hp = math.min(attacker.hp + heal, attacker.maxHp)
             return "took a coffee break, healed " .. heal .. " HP!"
         end
@@ -46,7 +46,7 @@ skills.playerSkills = {
         name = "PowerPoint Punch",
         type = "attack",
         action = function(attacker, target)
-            local baseDamage = math.random(5, 8)
+            local baseDamage = math.random(10, 15)
             local damage = baseDamage + (attacker.buffs and attacker.buffs.damageBoost or 0)
             target.hp = target.hp - damage
             return "punched with PowerPoint for " .. damage .. " damage!"
@@ -77,7 +77,7 @@ skills.playerSkills = {
         name = "Buzzword Barrage+",
         type = "attack",
         action = function(attacker, target)
-            local baseDamage = math.random(6, 10)
+            local baseDamage = math.random(12, 18)
             local damage = baseDamage + (attacker.buffs and attacker.buffs.damageBoost or 0)
             target.hp = target.hp - damage
             return "unleashed enhanced buzzwords for " .. damage .. " damage!"

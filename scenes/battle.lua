@@ -67,7 +67,21 @@ function battle:initializePlayer()
 
     -- Apply gear effects
     for _, gear in ipairs(p.gear) do
-        gear:applyEffect(p)
+        if gear and type(gear.applyEffect) == "function" then
+            gear:applyEffect(p)
+        elseif gear and gear.name then
+            -- If gear doesn't have applyEffect method, recreate it properly
+            local Gear = require("classes.gear")
+            local newGear = Gear.create(gear.name)
+            if newGear and newGear.applyEffect then
+                newGear:applyEffect(p)
+                print("🔧 Recreated gear:", gear.name)
+            else
+                print("⚠️ Warning: Could not recreate gear:", gear.name)
+            end
+        else
+            print("⚠️ Warning: Invalid gear item found:", type(gear))
+        end
     end
 end
 
@@ -121,7 +135,7 @@ function battle:update(dt)
 
     -- Apply HP regeneration from gear
     for _, gear in ipairs(self.player.gear) do
-        if gear.effect.hpRegen and self.turn == "player" and not self.battleOver then
+        if gear and gear.effect and gear.effect.hpRegen and self.turn == "player" and not self.battleOver then
             self.player.hp = math.min(self.player.hp + gear.effect.hpRegen, self.player.maxHp)
             table.insert(self.floatingText,
                 { text = "+" .. gear.effect.hpRegen .. " HP", x = 80, y = love.graphics.getHeight() - 160, timer = 1.2 })
@@ -385,7 +399,7 @@ function battle:updateBuffs()
             self.player.buffs.damageBoost = 0
             -- Reapply gear-based damage boosts
             for _, gear in ipairs(self.player.gear) do
-                if gear.effect.damageBoost then
+                if gear and gear.effect and gear.effect.damageBoost then
                     self.player.buffs.damageBoost = self.player.buffs.damageBoost + gear.effect.damageBoost
                 end
             end
@@ -401,6 +415,15 @@ function battle:winBattle()
     self.battleOver = true
     self.victoryAcknowledged = false
     self.playerDefeated = false
+
+    -- Check if CEO of Doom was defeated - trigger game completion
+    if self.enemy.name == "CEO of Doom" then
+        print("🎉 CEO defeated! Switching to victory scene")
+        gameState:switch("victory", function()
+            gameState:switch("menu")
+        end)
+        return
+    end
 
     if self.player.xp >= self.player.xpToNext then
         self.player.level = self.player.level + 1

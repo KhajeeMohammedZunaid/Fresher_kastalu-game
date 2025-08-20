@@ -4,6 +4,7 @@ local menu = require("scenes.menu")
 local shopScene = require("scenes.shop")
 local resumeCreation = require("scenes.resume_creation")
 local mapScene = require("scenes.map")
+local victoryScene = require("scenes.victory")
 
 local current = "title"
 local saveFileName = "savegame.lua"
@@ -15,7 +16,8 @@ local states = {
     map = mapScene,
     battle = nil,
     shop = shopScene,
-    stats = require("scenes.stats")
+    stats = require("scenes.stats"),
+    victory = victoryScene
 }
 
 -- 🔧 Table serialization helper
